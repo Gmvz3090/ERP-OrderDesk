@@ -1,0 +1,14 @@
+{
+  "customers": {
+    "zakupy@vistula.example": {"id": "VISTULA", "name": "Vistula Components"},
+    "orders@nordline.example": {"id": "NORDLINE", "name": "Nordline Industrial"}
+  },
+  "catalog": {
+    "BRG-6205": {"name": "Bearing 6205", "unit": "pcs", "stock": 850},
+    "BRG-6206": {"name": "Bearing 6206", "unit": "pcs", "stock": 120},
+    "SEAL-42": {"name": "Shaft seal 42 mm", "unit": "pcs", "stock": 440},
+    "BELT-A68": {"name": "Drive belt A68", "unit": "pcs", "stock": 64},
+    "LUBE-46": {"name": "Hydraulic oil ISO VG 46", "unit": "l", "stock": 320},
+    "FILT-035": {"name": "Filter cartridge 35 µm", "unit": "pcs", "stock": 25}
+  }
+}

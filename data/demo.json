@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Valid template",
+    "sender": "orders@nordline.example",
+    "subject": "PO NL-4920",
+    "body": "BRG-6205 | 120 pcs\nSEAL-42 | 40 pcs"
+  },
+  {
+    "name": "Duplicate purchase order",
+    "sender": "orders@nordline.example",
+    "subject": "PO NL-4920",
+    "body": "BRG-6205 | 130 pcs\nSEAL-42 | 40 pcs"
+  },
+  {
+    "name": "Possible amendment",
+    "sender": "orders@nordline.example",
+    "subject": "Re: PO NL-4920",
+    "body": "Please amend the previous order. We need 90 pcs of BRG-6205 instead of 120. Thanks."
+  },
+  {
+    "name": "Insufficient stock",
+    "sender": "orders@nordline.example",
+    "subject": "PO NL-4921",
+    "body": "FILT-035 | 40 pcs"
+  },
+  {
+    "name": "Free-text order",
+    "sender": "orders@nordline.example",
+    "subject": "Our purchase order NL-4922",
+    "body": "Hi, please send us 18 pcs of SEAL-42 and 30 litres of LUBE-46.\nUse our PO reference NL-4922. Thank you."
+  },
+  {
+    "name": "Unit mismatch",
+    "sender": "zakupy@vistula.example",
+    "subject": "PO VP-1842",
+    "body": "BRG-6206 | 24 szt\nBELT-A68 | 2 boxes"
+  }
+]

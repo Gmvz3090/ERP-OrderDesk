@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9ede8">
+  <title>OrderDesk | Purchase order intake</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-content">
+      <a class="brand" href="/" aria-label="OrderDesk home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>OrderDesk</a>
+      <div class="topbar-actions"><span class="environment"><i></i> ERP sandbox</span><a class="export" href="/api/erp">Export drafts <span aria-hidden="true">↓</span></a></div>
+    </div>
+  </header>
+  <main>
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">Manufacturing operations</p>
+        <h1>Purchase order intake</h1>
+        <p class="lede">Convert customer email into ERP drafts. Resolve exceptions with the source in view.</p>
+      </div>
+      <button class="primary" id="open-import"><span aria-hidden="true">＋</span> Import email</button>
+    </div>
+    <section class="metrics" aria-label="Inbox totals">
+      <div><span>Received</span><strong id="metric-received">-</strong></div>
+      <div><span><i class="dot review"></i>Needs review</span><strong id="metric-review">-</strong></div>
+      <div><span><i class="dot draft"></i>ERP drafts</span><strong id="metric-draft">-</strong></div>
+      <div><span><i class="dot duplicate"></i>Duplicates blocked</span><strong id="metric-duplicate">-</strong></div>
+    </section>
+    <p class="toast" id="notice" role="status" hidden></p>
+    <div class="workspace">
+      <section class="panel inbox" aria-labelledby="inbox-title">
+        <div class="inbox-header">
+          <h2 id="inbox-title">Inbox</h2>
+          <div class="filters" aria-label="Filter inbox">
+            <button type="button" aria-pressed="true" data-filter="all">All</button>
+            <button type="button" aria-pressed="false" data-filter="review">Review</button>
+            <button type="button" aria-pressed="false" data-filter="draft">Drafts</button>
+            <button type="button" aria-pressed="false" data-filter="duplicate">Duplicates</button>
+          </div>
+        </div>
+        <div id="queue" class="queue"></div>
+        <div class="inbox-footer"><span id="queue-count"></span><span id="model-indicator"></span></div>
+      </section>
+      <section class="panel detail" id="detail" aria-label="Selected message" aria-live="polite">
+        <div class="empty"><h2>Loading inbox…</h2></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <form id="import-form">
+      <div class="section-title"><h2 id="import-title">Import email</h2><button class="plain" id="close-import" type="button" aria-label="Close import">×</button></div>
+      <div class="import-options">
+        <label>Load a sample<select id="examples"><option value="">Choose an example</option></select></label>
+        <label class="file-label">Read an .eml file<input type="file" id="eml" accept=".eml,message/rfc822"></label>
+      </div>
+      <div id="email-fields">
+        <label>Sender<input type="email" name="sender" maxlength="254" placeholder="orders@nordline.example" required></label>
+        <label>Subject<input name="subject" maxlength="250" placeholder="PO NL-5000" required></label>
+        <label>Email body<textarea name="body" rows="5" maxlength="6000" placeholder="Paste the plain-text message"></textarea></label>
+      </div>
+      <p class="form-error" id="import-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="primary" type="submit" id="submit-import">Process email</button></div>
+    </form>
+  </dialog>
+  <template id="review-template">
+    <form class="review-form">
+      <div class="section-title"><h3>Resolve review</h3></div>
+      <div data-edit>
+        <label class="po-field">Customer PO<input name="po" maxlength="40"></label>
+        <div class="editor-heading" aria-hidden="true"><span>SKU</span><span>Qty</span><span>Unit</span><span></span></div>
+        <div data-lines></div>
+        <button type="button" class="plain add-line">+ Add line</button>
+      </div>
+      <label>Review note<textarea name="note" rows="2" placeholder="Record what you checked or why you closed the case" maxlength="500" required></textarea></label>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="review-actions">
+        <button type="submit" name="action" value="close" class="secondary">Close review</button>
+        <button type="submit" name="action" value="approve" class="primary">Create ERP draft</button>
+      </div>
+    </form>
+  </template>
+</body>
+</html>

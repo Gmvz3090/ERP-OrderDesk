@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.orderdesk/
+*.sqlite*
+models/
+
+/OrderDesk.zip
