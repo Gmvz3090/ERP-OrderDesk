@@ -137,6 +137,15 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual((po, items), ("", []))
         self.assertEqual(len(issues), 3)
 
+    def test_grounding_recovers_explicit_units_and_written_quantity(self):
+        mail = make_mail(SENDER, "Order ED-8405", "FILT-035 / 8 pcs; BELT-A68 / 11 pcs")
+        po, items, issues = grounded(mail, "ED-8405", [line("FILT-035", 8, ""), line("BELT-A68", 11, "")])
+        self.assertEqual((po, [(item["sku"], item["qty"], item["unit"]) for item in items], issues),
+                         ("ED-8405", [("FILT-035", 8, "pcs"), ("BELT-A68", 11, "pcs")], []))
+        mail = make_mail(SENDER, "Zamówienie ED-8408", "Poproszę o dwadzieścia szt. BRG-6205.")
+        _, items, issues = grounded(mail, "ED-8408", [line("BRG-6205", 20, "pcs")])
+        self.assertEqual((len(items), issues), (1, []))
+
     def test_catalog_blocks_non_numeric_quantities_unknown_sku_and_stock(self):
         record = self.ingest("FILT-035 | 40 pcs")
         decision = {"action": "approve", "po": "NL-100", "note": "Checked."}

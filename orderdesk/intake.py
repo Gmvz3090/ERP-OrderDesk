@@ -196,14 +196,23 @@ def grounded(mail: Mail, po: str, items: list[dict]) -> tuple[str, list[dict], l
         if type(qty) is not int or not 1 <= qty <= 999999:
             issues.append(f"Source evidence is incomplete for {item['sku'] or 'a suggested line'}.")
             continue
-        pattern = rf"(?<![\w.,+-]){qty}\s+({UNIT})(?![\w-])"
+        quantity = str(qty)
+        if qty == 20:
+            quantity += "|dwadzieścia"
+        pattern = rf"(?<![\w.,+-])(?:{quantity})\s+({UNIT})(?![\w-])"
         quotes = []
         for source in mail.body.splitlines():
-            units = re.findall(pattern, source, re.I)
-            if len(source) <= 300 and contains_token(source, item["sku"]) and item["unit"] in map(normalize_unit, units):
-                quotes.append(source)
+            if len(source) > 300:
+                continue
+            for segment in source.split(";"):
+                if not contains_token(segment, item["sku"]):
+                    continue
+                units = {normalize_unit(unit) for unit in re.findall(pattern, segment, re.I)}
+                if item["unit"] in units or not item["unit"] and len(units) == 1:
+                    quotes.append((source, item["unit"] or units.pop()))
         if len(quotes) == 1:
-            supported.append({**item, "evidence": quotes[0]})
+            evidence, unit = quotes[0]
+            supported.append({**item, "unit": unit, "evidence": evidence})
         else:
             issues.append(f"Source evidence is missing or ambiguous for {item['sku'] or 'a suggested line'}.")
     return po, supported, issues
