@@ -31,7 +31,7 @@ def configured_extractor() -> LLMExtractor | None:
     base = os.getenv("ORDERDESK_LLM_URL")
     if not base:
         return None
-    return LLMExtractor(base, os.getenv("ORDERDESK_LLM_MODEL", "qwen3-1.7b"),
+    return LLMExtractor(base, os.getenv("ORDERDESK_LLM_MODEL", "qwen3-8b"),
                         os.getenv("ORDERDESK_LLM_KEY", ""))
 
 

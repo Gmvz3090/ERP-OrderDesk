@@ -28,11 +28,11 @@ The catalog and sample orders are synthetic. Stock is a fixed snapshot, and draf
 
 ## Run with Qwen3
 
-Download the [Qwen3-1.7B Q4_K_M weights](https://huggingface.co/ggml-org/Qwen3-1.7B-GGUF/tree/daeb8e2d528a760970442092f6bf1e55c3b659eb) and put the GGUF file in `models/`. Start [llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b12930).
+Download the [Qwen3-8B Q4_K_M weights](https://huggingface.co/Qwen/Qwen3-8B-GGUF/tree/7c41481f57cb95916b40956ab2f0b139b296d974) and put the GGUF file in `models/`. Start [llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b12930).
 
 ```sh
-llama-server -m models/Qwen3-1.7B-Q4_K_M.gguf \
-  --alias qwen3-1.7b --host 127.0.0.1 --port 8089 --reasoning off -c 4096 -np 1
+llama-server -m models/Qwen3-8B-Q4_K_M.gguf \
+  --alias qwen3-8b --host 127.0.0.1 --port 8089 --reasoning off -c 4096 -np 1
 ```
 
 In a second terminal, start OrderDesk with a separate database. A fresh database lets the sample orders run through the model on import.
@@ -46,7 +46,7 @@ Open <http://127.0.0.1:8768> and select **Our purchase order NL-4922**. The app 
 
 ## Checks
 
-The evaluation replayed 23 synthetic messages. On the 13 free-text cases, the model and source checks got the complete PO and line items right in 11 cases. The template-only setup got 1 right. One assisted proposal included a negated item, and one missed a quantity written as a word. Both stayed in review. Only the two valid template orders created drafts automatically.
+On 23 synthetic messages, Qwen3-8B and the source checks recovered the complete PO and line items on 11 of 13 free-text cases. The template-only baseline recovered 1 of 13. The negated-item case passed. The source checks rejected proposed lines in two cases: a slash-separated list and a Polish quantity written in words. Both stayed in review. All 23 messages followed the expected review or draft route, and only the two valid template orders created drafts automatically.
 
 ```sh
 python3 -m unittest discover -s tests -v

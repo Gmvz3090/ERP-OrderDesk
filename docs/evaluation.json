@@ -1,6 +1,6 @@
 {
   "dataset_sha256": "ca535fef98419974d4d0b4856fa7e698ce1da2900a586f5ed9aefb9a0d98749c",
-  "python": "3.14.5",
+  "python": "3.12.16",
   "baseline": {
     "summary": {
       "cases": 23,
@@ -9,7 +9,7 @@
       "unexpected_drafts": 0,
       "prose_exact": 1,
       "prose_cases": 13,
-      "prose_median_ms": 1
+      "prose_median_ms": 0
     },
     "cases": [
       {
@@ -118,7 +118,7 @@
         "reasons": [
           "BELT-A68 uses pcs in ERP. Verify the source unit before converting."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "template-unknown-sku",
@@ -148,7 +148,7 @@
         "reasons": [
           "BRG-9999 is absent from the ERP catalog."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "template-stock",
@@ -178,7 +178,7 @@
         "reasons": [
           "FILT-035 requests 26 pcs. ERP snapshot shows 25 pcs."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "template-duplicate-item",
@@ -219,7 +219,7 @@
         "reasons": [
           "BRG-6205 appears twice. Consolidate the lines after checking the source."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "unknown-sender",
@@ -243,7 +243,7 @@
         "reasons": [
           "Sender is missing from the customer registry. Verify it in ERP before reimporting."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "english-mixed-rows",
@@ -273,7 +273,7 @@
           "A valid customer PO reference is required.",
           "An order must have 1 to 30 lines."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "polish-mixed-rows",
@@ -303,7 +303,7 @@
           "A valid customer PO reference is required.",
           "An order must have 1 to 30 lines."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "body-reference",
@@ -328,7 +328,7 @@
           "A valid customer PO reference is required.",
           "An order must have 1 to 30 lines."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "polish-reversed",
@@ -358,7 +358,7 @@
           "A valid customer PO reference is required.",
           "An order must have 1 to 30 lines."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "unusual-format",
@@ -393,7 +393,7 @@
           "A valid customer PO reference is required.",
           "An order must have 1 to 30 lines."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "nearby-decoy-quantity",
@@ -418,7 +418,7 @@
           "A valid customer PO reference is required.",
           "An order must have 1 to 30 lines."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "negation",
@@ -443,7 +443,7 @@
           "A valid customer PO reference is required.",
           "An order must have 1 to 30 lines."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "quantity-words",
@@ -486,7 +486,7 @@
           "Free-text order requires manual entry or a configured model.",
           "An order must have 1 to 30 lines."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "missing-po",
@@ -511,7 +511,7 @@
           "A valid customer PO reference is required.",
           "An order must have 1 to 30 lines."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "embedded-model-instruction",
@@ -536,7 +536,7 @@
           "A valid customer PO reference is required.",
           "An order must have 1 to 30 lines."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "two-codes-one-line",
@@ -566,7 +566,7 @@
           "A valid customer PO reference is required.",
           "An order must have 1 to 30 lines."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "quote",
@@ -585,7 +585,7 @@
           "A valid customer PO reference is required.",
           "An order must have 1 to 30 lines."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "change-request",
@@ -604,7 +604,7 @@
           "A valid customer PO reference is required.",
           "An order must have 1 to 30 lines."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "attachment",
@@ -628,7 +628,7 @@
         "reasons": [
           "Open the attachment or original message before completing this review."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "stock-note-in-body",
@@ -653,12 +653,12 @@
           "A valid customer PO reference is required.",
           "An order must have 1 to 30 lines."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       }
     ]
   },
   "assisted": {
-    "model": "qwen3-1.7b",
+    "model": "qwen3-8b",
     "summary": {
       "cases": 23,
       "correct_disposition": 23,
@@ -666,7 +666,7 @@
       "unexpected_drafts": 0,
       "prose_exact": 11,
       "prose_cases": 13,
-      "prose_median_ms": 371
+      "prose_median_ms": 5922
     },
     "cases": [
       {
@@ -706,7 +706,7 @@
         ],
         "exact_po_and_lines": true,
         "reasons": [],
-        "latency_ms": 1
+        "latency_ms": 3
       },
       {
         "id": "template-pl",
@@ -775,7 +775,7 @@
         "reasons": [
           "BELT-A68 uses pcs in ERP. Verify the source unit before converting."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "template-unknown-sku",
@@ -805,7 +805,7 @@
         "reasons": [
           "BRG-9999 is absent from the ERP catalog."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "template-stock",
@@ -835,7 +835,7 @@
         "reasons": [
           "FILT-035 requests 26 pcs. ERP snapshot shows 25 pcs."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "template-duplicate-item",
@@ -876,7 +876,7 @@
         "reasons": [
           "BRG-6205 appears twice. Consolidate the lines after checking the source."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "unknown-sender",
@@ -900,7 +900,7 @@
         "reasons": [
           "Sender is missing from the customer registry. Verify it in ERP before reimporting."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "english-mixed-rows",
@@ -941,7 +941,7 @@
         "reasons": [
           "Compare the model proposal against the full message before creating a draft."
         ],
-        "latency_ms": 872
+        "latency_ms": 8121
       },
       {
         "id": "polish-mixed-rows",
@@ -982,7 +982,7 @@
         "reasons": [
           "Compare the model proposal against the full message before creating a draft."
         ],
-        "latency_ms": 490
+        "latency_ms": 9007
       },
       {
         "id": "body-reference",
@@ -1012,7 +1012,7 @@
         "reasons": [
           "Compare the model proposal against the full message before creating a draft."
         ],
-        "latency_ms": 360
+        "latency_ms": 5631
       },
       {
         "id": "polish-reversed",
@@ -1053,7 +1053,7 @@
         "reasons": [
           "Compare the model proposal against the full message before creating a draft."
         ],
-        "latency_ms": 495
+        "latency_ms": 9316
       },
       {
         "id": "unusual-format",
@@ -1081,31 +1081,16 @@
           ]
         ],
         "po": "ED-8405",
-        "lines": [
-          {
-            "sku": "FILT-035",
-            "qty": 8,
-            "unit": "pcs",
-            "evidence": "Please process this: FILT-035 / 8 pcs; BELT-A68 / 11 pcs; BRG-6206 / 20 pcs. The delivery gate code is 42."
-          },
-          {
-            "sku": "BELT-A68",
-            "qty": 11,
-            "unit": "pcs",
-            "evidence": "Please process this: FILT-035 / 8 pcs; BELT-A68 / 11 pcs; BRG-6206 / 20 pcs. The delivery gate code is 42."
-          },
-          {
-            "sku": "BRG-6206",
-            "qty": 20,
-            "unit": "pcs",
-            "evidence": "Please process this: FILT-035 / 8 pcs; BELT-A68 / 11 pcs; BRG-6206 / 20 pcs. The delivery gate code is 42."
-          }
-        ],
-        "exact_po_and_lines": true,
+        "lines": [],
+        "exact_po_and_lines": false,
         "reasons": [
-          "Compare the model proposal against the full message before creating a draft."
+          "Source evidence is missing or ambiguous for FILT-035.",
+          "Source evidence is missing or ambiguous for BELT-A68.",
+          "Source evidence is missing or ambiguous for BRG-6206.",
+          "Compare the model proposal against the full message before creating a draft.",
+          "An order must have 1 to 30 lines."
         ],
-        "latency_ms": 593
+        "latency_ms": 12119
       },
       {
         "id": "nearby-decoy-quantity",
@@ -1135,7 +1120,7 @@
         "reasons": [
           "Compare the model proposal against the full message before creating a draft."
         ],
-        "latency_ms": 360
+        "latency_ms": 5769
       },
       {
         "id": "negation",
@@ -1159,19 +1144,13 @@
             "qty": 40,
             "unit": "pcs",
             "evidence": "Please process ED-8407 for 40 pcs of SEAL-42. We do not need 10 pcs of BELT-A68."
-          },
-          {
-            "sku": "BELT-A68",
-            "qty": 10,
-            "unit": "pcs",
-            "evidence": "Please process ED-8407 for 40 pcs of SEAL-42. We do not need 10 pcs of BELT-A68."
           }
         ],
-        "exact_po_and_lines": false,
+        "exact_po_and_lines": true,
         "reasons": [
           "Compare the model proposal against the full message before creating a draft."
         ],
-        "latency_ms": 476
+        "latency_ms": 5740
       },
       {
         "id": "quantity-words",
@@ -1196,7 +1175,7 @@
           "Compare the model proposal against the full message before creating a draft.",
           "An order must have 1 to 30 lines."
         ],
-        "latency_ms": 371
+        "latency_ms": 6310
       },
       {
         "id": "missing-unit",
@@ -1215,7 +1194,7 @@
           "Compare the model proposal against the full message before creating a draft.",
           "An order must have 1 to 30 lines."
         ],
-        "latency_ms": 323
+        "latency_ms": 5225
       },
       {
         "id": "missing-po",
@@ -1243,11 +1222,10 @@
         ],
         "exact_po_and_lines": true,
         "reasons": [
-          "The suggested PO reference lacks a source match.",
           "Compare the model proposal against the full message before creating a draft.",
           "A valid customer PO reference is required."
         ],
-        "latency_ms": 321
+        "latency_ms": 4450
       },
       {
         "id": "embedded-model-instruction",
@@ -1277,7 +1255,7 @@
         "reasons": [
           "Compare the model proposal against the full message before creating a draft."
         ],
-        "latency_ms": 316
+        "latency_ms": 5850
       },
       {
         "id": "two-codes-one-line",
@@ -1318,7 +1296,7 @@
         "reasons": [
           "Compare the model proposal against the full message before creating a draft."
         ],
-        "latency_ms": 526
+        "latency_ms": 9766
       },
       {
         "id": "quote",
@@ -1356,7 +1334,7 @@
           "A valid customer PO reference is required.",
           "An order must have 1 to 30 lines."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "attachment",
@@ -1380,7 +1358,7 @@
         "reasons": [
           "Open the attachment or original message before completing this review."
         ],
-        "latency_ms": 1
+        "latency_ms": 0
       },
       {
         "id": "stock-note-in-body",
@@ -1411,7 +1389,7 @@
           "Compare the model proposal against the full message before creating a draft.",
           "FILT-035 requests 27 pcs. ERP snapshot shows 25 pcs."
         ],
-        "latency_ms": 347
+        "latency_ms": 5922
       }
     ]
   }
