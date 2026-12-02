@@ -58,18 +58,19 @@ def main():
     args = parser.parse_args()
     fixture = (ROOT / "data/eval.json").read_bytes()
     cases = json.loads(fixture)
-    baseline = run(cases, None)
     extractor = configured_extractor()
     if args.require_model and extractor is None:
         parser.error("--require-model needs ORDERDESK_LLM_URL")
     result = {
         "dataset_sha256": hashlib.sha256(fixture).hexdigest(),
         "python": platform.python_version(),
-        "baseline": {"summary": summary(baseline), "cases": baseline},
     }
     if extractor is not None:
         assisted = run(cases, extractor)
         result["assisted"] = {"model": extractor.model, "summary": summary(assisted), "cases": assisted}
+    else:
+        baseline = run(cases, None)
+        result["baseline"] = {"summary": summary(baseline), "cases": baseline}
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")

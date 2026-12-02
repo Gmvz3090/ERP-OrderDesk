@@ -46,11 +46,10 @@ Open <http://127.0.0.1:8768> and select **Our purchase order NL-4922**. The app 
 
 ## Checks
 
-On 23 synthetic messages, Qwen3-8B and the source checks recovered the complete PO and line items on all 13 free-text cases. The template-only baseline recovered 1 of 13. This includes a negated item, three slash-separated lines and the Polish quantity word *dwadzieścia*. All 23 messages followed the expected review or draft route, and only the two valid template orders created drafts automatically. The 13/13 result is for this synthetic fixture; real customer messages need a separate evaluation.
+On 23 synthetic messages, Qwen3-8B and the source checks recovered the complete PO and line items on all 13 free-text cases. This includes a negated item, three slash-separated lines and the Polish quantity word *dwadzieścia*. All 23 messages followed the expected review or draft route, and only the two valid template orders created drafts automatically. The 13/13 result is for this synthetic fixture; real customer messages need a separate evaluation.
 
 ```sh
 python3 -m unittest discover -s tests -v
-python3 -m orderdesk.evaluate
 ORDERDESK_LLM_URL=http://127.0.0.1:8089/v1 \
   python3 -m orderdesk.evaluate --require-model --out .orderdesk/replay.json
 ```
